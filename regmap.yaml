@@ -1,0 +1,57 @@
+ip: ahci
+contract: { aw: 8, dw: 32 }
+base: 0x10018000
+size: 0x100
+regs:
+  - name: hba_cap
+    offset: 0x00
+    desc: HBA capabilities
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: ghc
+    offset: 0x04
+    desc: Global HBA control (bit31=AE, bit1=IE, bit0=HR)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: is
+    offset: 0x08
+    desc: HBA interrupt status (bit0=port0, W1C)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: vs
+    offset: 0x0C
+    desc: AHCI version 1.3.1 (0x00010301)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: p0_sig
+    offset: 0x10
+    desc: Port 0 device signature (0x00000101 SATA)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: p0_ci
+    offset: 0x14
+    desc: Port 0 command issue (write bit0 to execute FIS)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: p0_lba
+    offset: 0x18
+    desc: Port 0 word LBA index
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: p0_cmd_op
+    offset: 0x1C
+    desc: ATA command opcode (0xEC=IDENTIFY, 0x25=READ, 0x35=WRITE)
+    fields: [{ name: op, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: p0_wdata
+    offset: 0x20
+    desc: Port 0 write data word
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: p0_rdata
+    offset: 0x24
+    desc: Port 0 read / IDENTIFY data word
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]

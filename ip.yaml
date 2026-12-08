@@ -1,0 +1,48 @@
+name: ahci
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: ahci-xirang-bsv
+  display_name: SATA AHCI 1.3.1 HBA
+  summary: QEMU ich9-ahci / gem5 SATA AHCI host bus adapter with IDENTIFY/READ/WRITE and IRQ.
+  category: storage
+  subcategories:
+  - sata
+  ip_family: ahci
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  words:
+    type: int
+    default: 16
+    range: [8, 64]
+features: {}
+test:
+  unused:
+  - ghc_wr
+  - is_wr
+  - p0_ci_wr
+emit:
+- kind: bsv
+  package: Ahci
+  module: mkAhci
+  config_type: AhciCfg
+  interface: AhciIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
