@@ -43,6 +43,16 @@ regs:
     offset: 0x24
     desc: Port 0 read / IDENTIFY data word
     fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: p0_clb
+    offset: 0x28
+    desc: Port 0 command list base address
+    feature: dma
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: p0_dma_cnt
+    offset: 0x2C
+    desc: Completed PxCLB DMA commands
+    feature: dma
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
   - name: arch_id
     offset: 0xF4
     desc: architecture identifier

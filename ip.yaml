@@ -6,7 +6,7 @@ lang: bsv
 identity:
   slug: ahci-xirang-bsv
   display_name: SATA AHCI 1.3.1 HBA
-  summary: QEMU ich9-ahci / gem5 SATA AHCI host bus adapter with IDENTIFY/READ/WRITE and IRQ.
+  summary: QEMU ich9-ahci / gem5 SATA AHCI host bus adapter with PIO FIS, optional PxCLB/PRDT RegManager DMA, and IRQ.
   category: storage
   subcategories:
   - sata
@@ -27,13 +27,22 @@ params:
   words:
     type: int
     default: 16
-    range: [8, 64]
-features: {}
+    range:
+    - 8
+    - 64
+features:
+  dma:
+    type: bool
+    default: false
+    desc: Enable RegManager Port 0 PxCLB Command List, Command Table FIS, and PRDT DMA
 test:
   unused:
   - ghc_wr
   - is_wr
   - p0_ci_wr
+  extra:
+  - words: 16
+    dma: true
 emit:
 - kind: bsv
   package: Ahci
@@ -41,6 +50,14 @@ emit:
   config_type: AhciCfg
   interface: AhciIfc
   ctrl: regs
+  pins:
+  - name: dma
+    type: RegManager
+    targs:
+    - 32
+    - 32
+    when:
+      dma: true
 - kind: verilog-flat
   bus: apb4
 deps:
